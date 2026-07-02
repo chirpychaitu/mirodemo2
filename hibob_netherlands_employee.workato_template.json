@@ -1,0 +1,256 @@
+{
+  "name": "Hibob Netherlands - Employee",
+  "schema": [
+    {
+      "properties": [
+        {
+          "control_type": "text",
+          "label": "First Name",
+          "name": "firstName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Middle Name",
+          "name": "middleName",
+          "type": "string",
+          "optional": true,
+          "hint": "Enter your middle name (if applicable)"
+        },
+        {
+          "control_type": "text",
+          "label": "Last Name",
+          "name": "lastname",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Preferred Name",
+          "name": "preferredName",
+          "type": "string",
+          "optional": true,
+          "hint": "Enter your preffered name (if applicable)"
+        },
+        {
+          "control_type": "text",
+          "label": "Date of Birth",
+          "name": "birthDate",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Country of Birth",
+          "name": "countryOfBirth",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Gender",
+          "name": "gender",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Personal Email",
+          "name": "personalEmail",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Personal Mobile",
+          "name": "personalMobile",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "BSN",
+          "name": "bsn",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Marital Status",
+          "name": "maritalStatus",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Spouse Full Name",
+          "name": "spouseName",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "integer",
+          "label": "Number of Children",
+          "parse_output": "integer_conversion",
+          "name": "numChildren",
+          "type": "integer",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Dietary Restrictions / Allergies",
+          "name": "dietaryRestrictions",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Food Preferences",
+          "name": "foodPreferences",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Shirt Size",
+          "name": "shirtSize",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Hobbies",
+          "name": "hobbies",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "boolean",
+          "label": "Consent for Employer Branding",
+          "render_input": "boolean_conversion",
+          "parse_output": "boolean_conversion",
+          "name": "consentEmployerBranding",
+          "type": "boolean",
+          "optional": true,
+          "toggle_hint": "Select from option list",
+          "toggle_field": {
+            "label": "Consent for Employer Branding",
+            "control_type": "text",
+            "toggle_hint": "Use custom value",
+            "name": "consentEmployerBranding",
+            "type": "boolean",
+            "optional": true
+          }
+        },
+        {
+          "control_type": "boolean",
+          "label": "Consent to Celebrate Birthday",
+          "render_input": "boolean_conversion",
+          "parse_output": "boolean_conversion",
+          "name": "consentBirthday",
+          "type": "boolean",
+          "optional": true,
+          "toggle_hint": "Select from option list",
+          "toggle_field": {
+            "label": "Consent to Celebrate Birthday",
+            "control_type": "text",
+            "toggle_hint": "Use custom value",
+            "name": "consentBirthday",
+            "type": "boolean",
+            "optional": true
+          }
+        },
+        {
+          "control_type": "text",
+          "label": "Permit Expiration Date",
+          "name": "permitExpiry",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Supporting Document Upload",
+          "name": "uploadLink",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Account Name",
+          "name": "accountName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Bank Name",
+          "name": "bankName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "IBAN Number",
+          "name": "iban",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Bank Account Type",
+          "name": "bankAccountType",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Emergency Contact Name",
+          "name": "emergencyContactName",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Emergency Contact Relationship",
+          "name": "emergencyContactRelationship",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Emergency Contact Phone",
+          "name": "emergencyContactPhone",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Emergency Contact Email",
+          "name": "emergencyContactEmail",
+          "type": "string",
+          "optional": false
+        },
+        {
+          "control_type": "text",
+          "label": "Emergency Contact Address",
+          "name": "emergencyContactAddress",
+          "type": "string",
+          "optional": true
+        },
+        {
+          "control_type": "text",
+          "label": "Emergency Contact Country",
+          "name": "emergencyContactCountry",
+          "type": "string",
+          "optional": false
+        }
+      ],
+      "label": "Employee",
+      "name": "employee",
+      "type": "object",
+      "optional": false
+    }
+  ],
+  "content": "{\n{{#employee}}\n    \"fullName\": \"{{fullName}}\",\n    \"firstName\": \"{{firstName}}\",\n     \"secondName\": \"{{middleName}}\",\n      \"surName\": \"{{lastname}}\",\n \"displayName\": \"{{preferredName}}\",\n \"field_1626942512975\": \"{{countryOfBirth}}\",\n\"gender\": \"{{gender}}\",\n    \"home\": {\n        \"mobilePhone\": \"{{personalMobile}}\",\n        \"privateEmail\":\"{{personalEmail}}\",\n        \"custom.field_1746006367704\" :\"{{maritalStatus}}\",\n \"legalGender\": \"{{gender}}\",\n\"spouse\":{\n\"firstName\":\"{{spouseName}}\"\n}\n},\n\n\"personal\":{ \"birthDate\":\"{{birthDate}}\"\n},\n\"emergency\": {\n      \"email\":\"{{emergencyContactEmail}}\",\n   \"relation\":\"{{emergencyContactRelationship}}\",\n    \"address\":\"{{emergencyContactAddress}}\",\n   \"country\":\"{{emergencyContactCountry}}\"\n},\n\t\"financial\": {\n        \"iban\":\"{{iban}}\",\n        \"bankAccountType\":\"{{bankAccountType}}\",\n        \"accountName\":\"{{accountName}}\",\n        \"bankName\":\"{{bankName}}\"\n   },\n\"identification\":\n{\n\"custom\":\n{\n\"field_1635515288727\":\"{{bsn}}\"\n}\n}\n{{/employee}}\n}"
+}

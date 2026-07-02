@@ -1,0 +1,5 @@
+{
+  "name": "My eighth Workbot for Microsoft Teams account",
+  "provider": "teams_bot",
+  "root_folder": false
+}

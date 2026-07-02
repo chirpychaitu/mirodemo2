@@ -1,0 +1,21 @@
+{
+  "name": "jiratest",
+  "description": "",
+  "version": 1,
+  "private": true,
+  "concurrency": 1,
+  "code": {
+    "number": 0,
+    "keyword": "trigger",
+    "input": {
+    },
+    "block": [
+
+    ],
+    "uuid": "d5ddb628-fd06-4a9c-94ef-be990840ae91",
+    "unfinished": true
+  },
+  "config": [
+
+  ]
+}
