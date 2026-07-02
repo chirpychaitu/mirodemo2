@@ -1,0 +1,71 @@
+{
+  "name": "Miro | Enriched customer schema",
+  "schema": [
+    {
+      "control_type": "text",
+      "label": "ID",
+      "type": "string",
+      "name": "id"
+    },
+    {
+      "control_type": "text",
+      "label": "Full name",
+      "type": "string",
+      "name": "full_name"
+    },
+    {
+      "control_type": "text",
+      "label": "Contact",
+      "type": "string",
+      "name": "contact"
+    },
+    {
+      "properties": [
+        {
+          "control_type": "number",
+          "label": "Total spend",
+          "parse_output": "float_conversion",
+          "type": "number",
+          "name": "total_spend"
+        },
+        {
+          "control_type": "number",
+          "label": "Order count",
+          "parse_output": "float_conversion",
+          "type": "number",
+          "name": "order_count"
+        }
+      ],
+      "label": "Summary",
+      "type": "object",
+      "name": "summary"
+    },
+    {
+      "label": "Recent orders",
+      "type": "array",
+      "name": "recent_orders",
+      "of": "object",
+      "properties": [
+        {
+          "control_type": "text",
+          "label": "ID",
+          "type": "string",
+          "name": "id"
+        },
+        {
+          "control_type": "number",
+          "label": "Amount",
+          "parse_output": "float_conversion",
+          "type": "number",
+          "name": "amount"
+        },
+        {
+          "control_type": "text",
+          "label": "Status",
+          "type": "string",
+          "name": "status"
+        }
+      ]
+    }
+  ]
+}
