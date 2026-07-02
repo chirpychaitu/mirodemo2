@@ -1,0 +1,457 @@
+{
+  "name": "JsonTransformationDemo",
+  "description": "",
+  "version": 19,
+  "private": true,
+  "concurrency": 1,
+  "code": {
+    "number": 0,
+    "provider": "clock",
+    "name": "scheduled_event",
+    "as": "a42dcaa4",
+    "keyword": "trigger",
+    "input": {
+      "time_unit": "minutes",
+      "trigger_every": "5"
+    },
+    "extended_input_schema": [
+      {
+        "control_type": "integer",
+        "default": "5",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "hint": "Define repeating schedule. Enter whole numbers only.\n                        This field can be set to a minimum of 5 minutes.",
+        "label": "Trigger every",
+        "name": "trigger_every",
+        "optional": false,
+        "suffix": {
+          "text": "minutes"
+        },
+        "type": "string"
+      },
+      {
+        "control_type": "select",
+        "hint": "Select the timezone to use. Leave it blank to use <b>{{authUser.account_timezone}}</b>",
+        "label": "Timezone",
+        "name": "timezone",
+        "optional": true,
+        "pick_list": "timezone_id_global_pick_list",
+        "pick_list_connection_less": true,
+        "type": "string"
+      },
+      {
+        "control_type": "date_time",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "hint": "Set date and time to start or leave blank to start immediately. <b>Once recipe has been run or tested, value cannot be changed.</b>",
+        "label": "Start after",
+        "name": "start_after",
+        "optional": true,
+        "parse_output": "date_time_conversion",
+        "since_field": true,
+        "type": "date_time",
+        "ignore_timezone": true,
+        "render_input": "date_time_conversion"
+      }
+    ],
+    "block": [
+      {
+        "number": 1,
+        "provider": "json_parser",
+        "name": "parse_json_v2",
+        "as": "9168c0f2",
+        "keyword": "action",
+        "input": {
+          "sample_document": "{\n\"customer_id\": \"CUST-885\",\n\"first_name\": \"Sarah\",\n\"last_name\": \"Connor\",\n\"email\": \"sarah.c@example.com\",\n\"region\": \"US-West\"\n}",
+          "document": "{\n\"customer_id\": \"CUST-885\",\n\"first_name\": \"Sarah\",\n\"last_name\": \"Connor\",\n\"email\": \"sarah.c@example.com\",\n\"region\": \"US-West\"\n}"
+        },
+        "extended_output_schema": [
+          {
+            "label": "Document",
+            "name": "document",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Customer ID",
+                "type": "string",
+                "name": "customer_id"
+              },
+              {
+                "control_type": "text",
+                "label": "First name",
+                "type": "string",
+                "name": "first_name"
+              },
+              {
+                "control_type": "text",
+                "label": "Last name",
+                "type": "string",
+                "name": "last_name"
+              },
+              {
+                "control_type": "text",
+                "label": "Email",
+                "type": "string",
+                "name": "email"
+              },
+              {
+                "control_type": "text",
+                "label": "Region",
+                "type": "string",
+                "name": "region"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "extended_input_schema": [
+          {
+            "label": "Edit schema",
+            "name": "edit_schema",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "multiselect",
+                "label": "Override fields",
+                "pick_list": [
+                  [
+                    "document > customer_id",
+                    "document__sep__customer_id"
+                  ],
+                  [
+                    "document > first_name",
+                    "document__sep__first_name"
+                  ],
+                  [
+                    "document > last_name",
+                    "document__sep__last_name"
+                  ],
+                  [
+                    "document > email",
+                    "document__sep__email"
+                  ],
+                  [
+                    "document > region",
+                    "document__sep__region"
+                  ]
+                ],
+                "optional": true,
+                "extends_schema": true,
+                "type": "string",
+                "name": "override_fields_picklist"
+              }
+            ],
+            "sticky": false,
+            "type": "object"
+          }
+        ],
+        "uuid": "ba99d6cf-bfdc-419c-a0b4-dbbc1971c4be"
+      },
+      {
+        "number": 2,
+        "provider": "workato_variable",
+        "name": "declare_variable",
+        "as": "618ff5f7",
+        "keyword": "action",
+        "input": {
+          "variables": {
+            "schema": "[{\"control_type\":\"text\",\"label\":\"transactionJson\",\"name\":\"transactionJson\",\"type\":\"string\",\"optional\":true,\"details\":{\"real_name\":\"transactionJson\"},\"hint\":\"Defaults to nil if not supplied.\",\"sticky\":true,\"parent\":[\"variables\",\"data\"]}]",
+            "data": {
+              "transactionJson": "{\n\"transactions\": [\n{\n\"order_id\": \"ORD-1001\",\n\"customer_ref\": \"CUST-885\",\n\"amount\": 150.00,\n\"status\": \"completed\"\n},\n{\n\"order_id\": \"ORD-1002\",\n\"customer_ref\": \"CUST-999\",\n\"amount\": 45.50,\n\"status\": \"pending\"\n},\n{\n\"order_id\": \"ORD-1003\",\n\"customer_ref\": \"CUST-885\",\n\"amount\": 200.00,\n\"status\": \"completed\"\n}\n]\n}"
+            }
+          }
+        },
+        "extended_output_schema": [
+          {
+            "control_type": "text",
+            "hint": "Defaults to nil if not supplied.",
+            "label": "transactionJson",
+            "name": "transactionJson",
+            "optional": true,
+            "sticky": true,
+            "type": "string",
+            "details": {
+              "real_name": "transactionJson"
+            }
+          }
+        ],
+        "extended_input_schema": [
+          {
+            "add_field_label": "Add a variable",
+            "control_type": "form-schema-builder",
+            "empty_schema_title": "Add variables by giving them a name, type and default value",
+            "exclude_fields": [
+              "hint"
+            ],
+            "item_label": "variable",
+            "label": "Variables",
+            "mark_as_required": true,
+            "name": "variables",
+            "ngIf": "!input.name",
+            "optional": true,
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "Schema",
+                "extends_schema": true,
+                "broadcast_change_event": true,
+                "type": "string",
+                "name": "schema"
+              },
+              {
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "transactionJson",
+                    "name": "transactionJson",
+                    "type": "string",
+                    "optional": true,
+                    "details": {
+                      "real_name": "transactionJson"
+                    },
+                    "hint": "Defaults to nil if not supplied.",
+                    "sticky": true,
+                    "parent": [
+                      "variables",
+                      "data"
+                    ]
+                  }
+                ],
+                "label": "Data",
+                "type": "object",
+                "name": "data"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "visible_config_fields": [
+          "variables.data.tarnsactionJson",
+          "variables",
+          "variables.schema",
+          "variables.data",
+          "variables.data.transactionJson"
+        ],
+        "uuid": "4443ded3-7e17-44e2-8d92-21ca8730f61b"
+      },
+      {
+        "number": 3,
+        "provider": "workato_json_transformations",
+        "name": "jq_transform",
+        "as": "29458f13",
+        "keyword": "action",
+        "dynamicPickListSelection": {
+          "sources.0.data_source_type": "Content stream",
+          "sources.1.data_source_type": "Content stream"
+        },
+        "toggleCfg": {
+          "slurp": true,
+          "output.raw_output": true
+        },
+        "input": {
+          "slurp": "false",
+          "output": {
+            "type": "content_stream",
+            "mode": "create",
+            "raw_output": "false"
+          },
+          "sources": [
+            {
+              "handling": "input",
+              "name": "transactions",
+              "data_source_type": "content_stream",
+              "source_stream": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_variable\",\"line\":\"618ff5f7\",\"path\":[\"transactionJson\"]}')}"
+            }
+          ],
+          "jq_expression": ".transactions[] | {order_id}\n"
+        },
+        "extended_output_schema": [
+          {
+            "control_type": "number",
+            "hint": "Content size in bytes",
+            "label": "Content size (bytes)",
+            "name": "size",
+            "parse_output": "integer_conversion",
+            "type": "integer"
+          },
+          {
+            "control_type": "text",
+            "hint": "Contents (conditional, based on output type selected)",
+            "label": "Contents",
+            "name": "content",
+            "type": "string"
+          },
+          {
+            "control_type": "string",
+            "label": "Transformation execution time",
+            "name": "execution_time",
+            "type": "string"
+          },
+          {
+            "control_type": "string",
+            "label": "Total processing time",
+            "name": "total_processing_time",
+            "type": "string"
+          }
+        ],
+        "uuid": "baaca121-30ad-4dac-9971-556574f2b589",
+        "skip": true
+      },
+      {
+        "number": 4,
+        "provider": "workato_json_transformations",
+        "name": "jq_transform",
+        "as": "aa3dbc77",
+        "keyword": "action",
+        "dynamicPickListSelection": {
+          "sources.0.data_source_type": "Content stream",
+          "sources.1.data_source_type": "Content stream"
+        },
+        "toggleCfg": {
+          "slurp": true,
+          "output.raw_output": true
+        },
+        "input": {
+          "slurp": "true",
+          "output": {
+            "type": "json_document",
+            "mode": "create",
+            "raw_output": "false",
+            "sample_document": "{\n\"id\": \"CUST-885\",\n\"full_name\": \"Sarah Connor\",\n\"contact\": \"sarah.c@example.com\",\n\"summary\": {\n\"total_spend\": 350.00,\n\"order_count\": 2\n},\n\"recent_orders\": [\n{\n\"id\": \"ORD-1001\",\n\"amount\": 150.00,\n\"status\": \"completed\"\n},\n{\n\"id\": \"ORD-1003\",\n\"amount\": 200.00,\n\"status\": \"completed\"\n}\n  ]}"
+          },
+          "sources": [
+            {
+              "handling": "input",
+              "name": "customer",
+              "data_source_type": "content_stream",
+              "source_stream": "=_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"9168c0f2\",\"path\":[\"document\"]}').to_json"
+            },
+            {
+              "handling": "input",
+              "name": "transactions",
+              "data_source_type": "content_stream",
+              "source_stream": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_variable\",\"line\":\"618ff5f7\",\"path\":[\"transactionJson\"]}')}"
+            }
+          ],
+          "jq_expression": "    .[0] as $c\n  | .[1].transactions\n  | map(select(.customer_ref == $c.customer_id)) as $orders\n  | {\n      id: $c.customer_id,\n      full_name: ($c.first_name + \" \" + $c.last_name),\n      contact: $c.email,\n      summary: {\n        # numeric total (preferred; will be a JSON number)\n        total_spend: ($orders | map(.amount) | add // 0),\n        order_count: ($orders | length)\n      },\n      recent_orders: ($orders | map({ id: .order_id, amount: .amount, status: .status }))\n    }\n\n\n"
+        },
+        "extended_output_schema": [
+          {
+            "label": "Json document",
+            "name": "json_document",
+            "properties": [
+              {
+                "control_type": "text",
+                "label": "ID",
+                "type": "string",
+                "name": "id"
+              },
+              {
+                "control_type": "text",
+                "label": "Full name",
+                "type": "string",
+                "name": "full_name"
+              },
+              {
+                "control_type": "text",
+                "label": "Contact",
+                "type": "string",
+                "name": "contact"
+              },
+              {
+                "properties": [
+                  {
+                    "control_type": "number",
+                    "label": "Total spend",
+                    "parse_output": "float_conversion",
+                    "type": "number",
+                    "name": "total_spend"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "Order count",
+                    "parse_output": "float_conversion",
+                    "type": "number",
+                    "name": "order_count"
+                  }
+                ],
+                "label": "Summary",
+                "type": "object",
+                "name": "summary"
+              },
+              {
+                "label": "Recent orders",
+                "of": "object",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "ID",
+                    "type": "string",
+                    "name": "id"
+                  },
+                  {
+                    "control_type": "number",
+                    "label": "Amount",
+                    "parse_output": "float_conversion",
+                    "type": "number",
+                    "name": "amount"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "Status",
+                    "type": "string",
+                    "name": "status"
+                  }
+                ],
+                "type": "array",
+                "name": "recent_orders"
+              }
+            ],
+            "type": "object"
+          },
+          {
+            "control_type": "string",
+            "label": "Transformation execution time",
+            "name": "execution_time",
+            "type": "string"
+          },
+          {
+            "control_type": "string",
+            "label": "Total processing time",
+            "name": "total_processing_time",
+            "type": "string"
+          }
+        ],
+        "uuid": "c0cf8504-bce0-4d5f-b7e2-ec0aea8ea90b",
+        "skip": false
+      }
+    ],
+    "uuid": "d0141039-3573-4067-9144-59502ca3fac0"
+  },
+  "config": [
+    {
+      "keyword": "application",
+      "provider": "clock",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "json_parser",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "workato_json_transformations",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "workato_variable",
+      "skip_validation": false,
+      "account_id": null
+    }
+  ]
+}

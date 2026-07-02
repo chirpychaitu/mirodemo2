@@ -1,0 +1,768 @@
+{
+  "name": "test",
+  "description": "",
+  "version": 23,
+  "private": true,
+  "concurrency": 1,
+  "code": {
+    "number": 0,
+    "provider": "clock",
+    "name": "scheduled_event",
+    "as": "bf4085bf",
+    "keyword": "trigger",
+    "input": {
+      "time_unit": "minutes",
+      "trigger_every": "5"
+    },
+    "extended_input_schema": [
+      {
+        "control_type": "integer",
+        "default": "5",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "hint": "Define repeating schedule. Enter whole numbers only.\n                        This field can be set to a minimum of 5 minutes.",
+        "label": "Trigger every",
+        "name": "trigger_every",
+        "optional": false,
+        "suffix": {
+          "text": "minutes"
+        },
+        "type": "string"
+      },
+      {
+        "control_type": "select",
+        "hint": "Select the timezone to use. Leave it blank to use <b>{{authUser.account_timezone}}</b>",
+        "label": "Timezone",
+        "name": "timezone",
+        "optional": true,
+        "pick_list": "timezone_id_global_pick_list",
+        "pick_list_connection_less": true,
+        "type": "string"
+      },
+      {
+        "control_type": "date_time",
+        "enforce_template_mode": true,
+        "extends_schema": true,
+        "hint": "Set date and time to start or leave blank to start immediately. <b>Once recipe has been run or tested, value cannot be changed.</b>",
+        "label": "Start after",
+        "name": "start_after",
+        "optional": true,
+        "parse_output": "date_time_conversion",
+        "since_field": true,
+        "type": "date_time",
+        "ignore_timezone": true,
+        "render_input": "date_time_conversion"
+      }
+    ],
+    "block": [
+      {
+        "number": 1,
+        "provider": "logger",
+        "name": "log_message",
+        "as": "616855eb",
+        "keyword": "action",
+        "input": {
+          "user_logs_enabled": "false",
+          "message": "{\n    \"school_name\": \"Dunder Miflin\",\n    \"class\": \"Year 1\",\n    \"info\": {\n      \"president\": \"Michael Scott\",\n      \"address\": \"Scranton, Pennsylvania\",\n      \"contacts\": {\n        \"email\": \"admin@e.com\",\n        \"tel\": \"123456789\"\n      }\n    },\n    \"students\": [\n    {\n        \"id\": \"A1\",\n        \"name\": \"Jim\",\n        \"math\": 60,\n        \"physics\": 66,\n        \"chemistry\": 61\n    },\n    {\n        \"id\": \"A2\",\n        \"name\": \"Dwight\",\n        \"math\": 89,\n        \"physics\": 76,\n        \"chemistry\": 51\n    },\n    {\n        \"id\": \"A3\",\n        \"name\": \"Kevin\",\n        \"math\": 79,\n        \"physics\": 90,\n        \"chemistry\": 78\n    },\n     {\n        \"id\": \"A4\",\n        \"name\": \"Mark\",\n        \"math\": 90,\n        \"physics\": 90,\n        \"chemistry\": 78\n    }]\n}"
+        },
+        "extended_input_schema": [
+          {
+            "control_type": "switch",
+            "default": false,
+            "disable_formula": true,
+            "extends_schema": true,
+            "hint": "Send a copy of the message to Workato logs.\n<a href=\"https://docs.workato.com/features/logging-service.html\" target=\"_blank\" class=\"ng-scope\">\n  Learn more\n</a>\n",
+            "label": "Send to Workato log service",
+            "name": "user_logs_enabled",
+            "optional": true,
+            "type": "string"
+          }
+        ],
+        "uuid": "d327d386-a07c-4c38-af19-114f1488eb4d"
+      },
+      {
+        "number": 2,
+        "keyword": "try",
+        "input": {
+        },
+        "block": [
+          {
+            "number": 3,
+            "provider": "json_parser",
+            "name": "parse_json_v2",
+            "as": "b77994ef",
+            "keyword": "action",
+            "input": {
+              "sample_document": "{\n    \"school_name\": \"Dunder Miflin\",\n    \"class\": \"Year 1\",\n    \"info\": {\n      \"president\": \"Michael Scott\",\n      \"address\": \"Scranton, Pennsylvania\",\n      \"contacts\": {\n        \"email\": \"admin@e.com\",\n        \"tel\": \"123456789\"\n      }\n    },\n    \"students\": [\n    {\n        \"id\": \"A1\",\n        \"name\": \"Jim\",\n        \"math\": 60,\n        \"physics\": 66,\n        \"chemistry\": 61\n    },\n    {\n        \"id\": \"A2\",\n        \"name\": \"Dwight\",\n        \"math\": 89,\n        \"physics\": 76,\n        \"chemistry\": 51\n    },\n    {\n        \"id\": \"A3\",\n        \"name\": \"Kevin\",\n        \"math\": 79,\n        \"physics\": 90,\n        \"chemistry\": 78\n    }]\n}",
+              "document": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"logger\",\"line\":\"616855eb\",\"path\":[\"message\"]}')}"
+            },
+            "extended_output_schema": [
+              {
+                "label": "Document",
+                "name": "document",
+                "properties": [
+                  {
+                    "control_type": "text",
+                    "label": "School name",
+                    "type": "string",
+                    "name": "school_name"
+                  },
+                  {
+                    "control_type": "text",
+                    "label": "Class",
+                    "type": "string",
+                    "name": "class"
+                  },
+                  {
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "President",
+                        "type": "string",
+                        "name": "president"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Address",
+                        "type": "string",
+                        "name": "address"
+                      },
+                      {
+                        "properties": [
+                          {
+                            "control_type": "text",
+                            "label": "Email",
+                            "type": "string",
+                            "name": "email"
+                          },
+                          {
+                            "control_type": "text",
+                            "label": "Tel",
+                            "type": "string",
+                            "name": "tel"
+                          }
+                        ],
+                        "label": "Contacts",
+                        "type": "object",
+                        "name": "contacts"
+                      }
+                    ],
+                    "label": "Info",
+                    "type": "object",
+                    "name": "info"
+                  },
+                  {
+                    "label": "Students",
+                    "of": "object",
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "ID",
+                        "type": "string",
+                        "name": "id"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Name",
+                        "type": "string",
+                        "name": "name"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "Math",
+                        "parse_output": "float_conversion",
+                        "type": "number",
+                        "name": "math"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "Physics",
+                        "parse_output": "float_conversion",
+                        "type": "number",
+                        "name": "physics"
+                      },
+                      {
+                        "control_type": "number",
+                        "label": "Chemistry",
+                        "parse_output": "float_conversion",
+                        "type": "number",
+                        "name": "chemistry"
+                      }
+                    ],
+                    "type": "array",
+                    "name": "students"
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_input_schema": [
+              {
+                "label": "Edit schema",
+                "name": "edit_schema",
+                "optional": true,
+                "properties": [
+                  {
+                    "control_type": "multiselect",
+                    "label": "Override fields",
+                    "pick_list": [
+                      [
+                        "document > school_name",
+                        "document__sep__school_name"
+                      ],
+                      [
+                        "document > class",
+                        "document__sep__class"
+                      ],
+                      [
+                        "document > info > president",
+                        "document__sep__info__sep__president"
+                      ],
+                      [
+                        "document > info > address",
+                        "document__sep__info__sep__address"
+                      ],
+                      [
+                        "document > info > contacts > email",
+                        "document__sep__info__sep__contacts__sep__email"
+                      ],
+                      [
+                        "document > info > contacts > tel",
+                        "document__sep__info__sep__contacts__sep__tel"
+                      ],
+                      [
+                        "document > students > id",
+                        "document__sep__students__sep__id"
+                      ],
+                      [
+                        "document > students > name",
+                        "document__sep__students__sep__name"
+                      ],
+                      [
+                        "document > students > math",
+                        "document__sep__students__sep__math"
+                      ],
+                      [
+                        "document > students > physics",
+                        "document__sep__students__sep__physics"
+                      ],
+                      [
+                        "document > students > chemistry",
+                        "document__sep__students__sep__chemistry"
+                      ]
+                    ],
+                    "optional": true,
+                    "extends_schema": true,
+                    "type": "string",
+                    "name": "override_fields_picklist"
+                  }
+                ],
+                "sticky": false,
+                "type": "object"
+              }
+            ],
+            "uuid": "2c8ef212-69b0-4427-bc06-bb89dc42cfa5"
+          },
+          {
+            "number": 4,
+            "provider": "workato_template",
+            "name": "create_document",
+            "as": "06cb62b2",
+            "keyword": "action",
+            "dynamicPickListSelection": {
+              "template_id": "Hibob Netherlands - Employee"
+            },
+            "input": {
+              "template_id": {
+                "zip_name": "hibob_netherlands_employee.workato_template.json",
+                "name": "Hibob Netherlands - Employee",
+                "folder": ""
+              }
+            },
+            "extended_input_schema": [
+              {
+                "label": "Template input",
+                "name": "template_input",
+                "properties": [
+                  {
+                    "properties": [
+                      {
+                        "control_type": "text",
+                        "label": "First Name",
+                        "name": "firstName",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Middle Name",
+                        "name": "middleName",
+                        "type": "string",
+                        "optional": true,
+                        "hint": "Enter your middle name (if applicable)"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Last Name",
+                        "name": "lastname",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Preferred Name",
+                        "name": "preferredName",
+                        "type": "string",
+                        "optional": true,
+                        "hint": "Enter your preffered name (if applicable)"
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Date of Birth",
+                        "name": "birthDate",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Country of Birth",
+                        "name": "countryOfBirth",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Gender",
+                        "name": "gender",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Personal Email",
+                        "name": "personalEmail",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Personal Mobile",
+                        "name": "personalMobile",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "BSN",
+                        "name": "bsn",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Marital Status",
+                        "name": "maritalStatus",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Spouse Full Name",
+                        "name": "spouseName",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "integer",
+                        "label": "Number of Children",
+                        "parse_output": "integer_conversion",
+                        "name": "numChildren",
+                        "type": "integer",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Dietary Restrictions / Allergies",
+                        "name": "dietaryRestrictions",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Food Preferences",
+                        "name": "foodPreferences",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Shirt Size",
+                        "name": "shirtSize",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Hobbies",
+                        "name": "hobbies",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "boolean",
+                        "label": "Consent for Employer Branding",
+                        "render_input": "boolean_conversion",
+                        "parse_output": "boolean_conversion",
+                        "name": "consentEmployerBranding",
+                        "type": "boolean",
+                        "optional": true,
+                        "toggle_hint": "Select from option list",
+                        "toggle_field": {
+                          "label": "Consent for Employer Branding",
+                          "control_type": "text",
+                          "toggle_hint": "Use custom value",
+                          "name": "consentEmployerBranding",
+                          "type": "boolean",
+                          "optional": true
+                        }
+                      },
+                      {
+                        "control_type": "boolean",
+                        "label": "Consent to Celebrate Birthday",
+                        "render_input": "boolean_conversion",
+                        "parse_output": "boolean_conversion",
+                        "name": "consentBirthday",
+                        "type": "boolean",
+                        "optional": true,
+                        "toggle_hint": "Select from option list",
+                        "toggle_field": {
+                          "label": "Consent to Celebrate Birthday",
+                          "control_type": "text",
+                          "toggle_hint": "Use custom value",
+                          "name": "consentBirthday",
+                          "type": "boolean",
+                          "optional": true
+                        }
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Permit Expiration Date",
+                        "name": "permitExpiry",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Supporting Document Upload",
+                        "name": "uploadLink",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Account Name",
+                        "name": "accountName",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Bank Name",
+                        "name": "bankName",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "IBAN Number",
+                        "name": "iban",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Bank Account Type",
+                        "name": "bankAccountType",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Emergency Contact Name",
+                        "name": "emergencyContactName",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Emergency Contact Relationship",
+                        "name": "emergencyContactRelationship",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Emergency Contact Phone",
+                        "name": "emergencyContactPhone",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Emergency Contact Email",
+                        "name": "emergencyContactEmail",
+                        "type": "string",
+                        "optional": false
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Emergency Contact Address",
+                        "name": "emergencyContactAddress",
+                        "type": "string",
+                        "optional": true
+                      },
+                      {
+                        "control_type": "text",
+                        "label": "Emergency Contact Country",
+                        "name": "emergencyContactCountry",
+                        "type": "string",
+                        "optional": false
+                      }
+                    ],
+                    "label": "Employee",
+                    "name": "employee",
+                    "type": "object",
+                    "optional": false
+                  }
+                ],
+                "type": "object"
+              }
+            ],
+            "uuid": "f75467ed-7def-404c-9694-618429fa2b92"
+          },
+          {
+            "number": 5,
+            "provider": "js_eval",
+            "name": "invoke_custom_js_code",
+            "as": "a296a7c9",
+            "keyword": "action",
+            "input": {
+              "code": "// @param input fields supplied in the recipe step, as an object\n// @return object matching the output schema\n// Eg: Code for returning time zone for an IP address\n/*\nconst fetch = require(\"node-fetch\")\n\nexports.main = async ({ ip_address }) => {\n  const response = await fetch(\"https://worldtimeapi.org/api/ip/\" + ip_address)\n  if (response.status !== 200) { throw response.statusText }\n  const { timezone } = await response.json()\n  return { timezone };\n}\n*/\n"
+            },
+            "extended_output_schema": [
+              {
+                "label": "Output",
+                "name": "output",
+                "properties": [
+
+                ],
+                "type": "object"
+              }
+            ],
+            "extended_input_schema": [
+              {
+                "hint": "Define the input fields that will be passed to your JavaScript code",
+                "initially_expanded": true,
+                "label": "Input fields",
+                "name": "code_input",
+                "optional": true,
+                "override": true,
+                "properties": [
+                  {
+                    "control_type": "schema-designer",
+                    "label": "Schema",
+                    "sample_data_type": "json_input",
+                    "extends_schema": true,
+                    "schema_neutral": true,
+                    "empty_schema_title": "Define the input fields that will be passed to your JavaScript code",
+                    "add_field_label": "Add field",
+                    "secondary_action_label": "generate from JSON sample",
+                    "sticky": true,
+                    "optional": true,
+                    "change_on_blur": true,
+                    "type": "string",
+                    "name": "schema"
+                  }
+                ],
+                "sticky": true,
+                "type": "object"
+              }
+            ],
+            "uuid": "4c5d2d4f-6df4-4e58-aaeb-3f6a9d2c7d1e"
+          },
+          {
+            "number": 6,
+            "provider": "logger",
+            "name": "log_message",
+            "as": "8962cdff",
+            "keyword": "action",
+            "input": {
+              "user_logs_enabled": "false",
+              "message": "#{_dp('{\"pill_type\":\"output\",\"provider\":\"workato_template\",\"line\":\"06cb62b2\",\"path\":[\"document\"]}')}"
+            },
+            "extended_input_schema": [
+              {
+                "control_type": "switch",
+                "default": false,
+                "disable_formula": true,
+                "extends_schema": true,
+                "hint": "Send a copy of the message to Workato logs.\n<a href=\"https://docs.workato.com/features/logging-service.html\" target=\"_blank\" class=\"ng-scope\">\n  Learn more\n</a>\n",
+                "label": "Send to Workato log service",
+                "name": "user_logs_enabled",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "uuid": "96c2ca21-61e2-4880-9c95-0fc810fea620"
+          },
+          {
+            "number": 7,
+            "provider": "logger",
+            "name": "log_message",
+            "as": "6ca9e933",
+            "keyword": "action",
+            "input": {
+              "user_logs_enabled": "false",
+              "message": "=_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"b77994ef\",\"path\":[\"document\",\"students\"]}').where()"
+            },
+            "extended_input_schema": [
+              {
+                "control_type": "switch",
+                "default": false,
+                "disable_formula": true,
+                "extends_schema": true,
+                "hint": "Send a copy of the message to Workato logs.\n<a href=\"https://docs.workato.com/features/logging-service.html\" target=\"_blank\" class=\"ng-scope\">\n  Learn more\n</a>\n",
+                "label": "Send to Workato log service",
+                "name": "user_logs_enabled",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "uuid": "f2e8256f-5e56-4399-8231-1d9765b0a3e5"
+          },
+          {
+            "number": 8,
+            "provider": "logger",
+            "name": "log_message",
+            "as": "6f14d6e9",
+            "keyword": "action",
+            "input": {
+              "user_logs_enabled": "false",
+              "message": "=_dp('{\"pill_type\":\"output\",\"provider\":\"json_parser\",\"line\":\"b77994ef\",\"path\":[\"document\",\"students\"]}').where(math:90)"
+            },
+            "extended_input_schema": [
+              {
+                "control_type": "switch",
+                "default": false,
+                "disable_formula": true,
+                "extends_schema": true,
+                "hint": "Send a copy of the message to Workato logs.\n<a href=\"https://docs.workato.com/features/logging-service.html\" target=\"_blank\" class=\"ng-scope\">\n  Learn more\n</a>\n",
+                "label": "Send to Workato log service",
+                "name": "user_logs_enabled",
+                "optional": true,
+                "type": "string"
+              }
+            ],
+            "uuid": "02f2e2e5-e559-486a-a87a-484becc83548"
+          },
+          {
+            "number": 9,
+            "provider": "slack",
+            "name": "post_message_to_channel",
+            "as": "6b3c56fc",
+            "keyword": "action",
+            "toggleCfg": {
+              "channel": false
+            },
+            "input": {
+              "parse": "false",
+              "channel": "#{_dp('{\"pill_type\":\"account_property\",\"property_name\":\"app_prov_deprov_slack_channel\"}')}"
+            },
+            "uuid": "2b68ff9a-e3bf-47bc-b31c-f1dfe5b75c6c"
+          },
+          {
+            "number": 10,
+            "as": "29c364bc",
+            "keyword": "catch",
+            "input": {
+              "max_retry_count": "0",
+              "retry_interval": "2"
+            },
+            "block": [
+              {
+                "number": 11,
+                "provider": "workato_recipe_function",
+                "name": "call_recipe_async",
+                "as": "7b28322d",
+                "keyword": "action",
+                "dynamicPickListSelection": {
+                  "flow_id": "errorHandler"
+                },
+                "input": {
+                  "flow_id": {
+                    "zip_name": "[MD2] Miro demo2/Recipe Functions/errorhandler.recipe.json",
+                    "name": "errorHandler",
+                    "folder": "[MD2] Miro demo2/Recipe Functions",
+                    "folder_full_path": "Home/Common/Recipe Functions"
+                  }
+                },
+                "uuid": "f847b92d-a2ea-4bf3-bf7c-3fb0af67131b"
+              }
+            ],
+            "uuid": "d2a94eb0-f210-4126-a65f-b497f2cf9d05"
+          }
+        ],
+        "uuid": "95cd86c0-95a4-42f9-bd32-4995a5959fb3"
+      }
+    ],
+    "uuid": "5488349b-036b-4ed5-be53-9e3a411b2e11"
+  },
+  "config": [
+    {
+      "keyword": "application",
+      "provider": "clock",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "logger",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "json_parser",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "workato_template",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "js_eval",
+      "skip_validation": false,
+      "account_id": null
+    },
+    {
+      "keyword": "application",
+      "provider": "slack",
+      "skip_validation": false,
+      "account_id": {
+        "zip_name": "[MD2] Miro demo2/Connections/cdh_con_slack.connection.json",
+        "name": "[CDH] CON | Slack",
+        "folder": "[MD2] Miro demo2/Connections"
+      }
+    },
+    {
+      "keyword": "application",
+      "provider": "workato_recipe_function",
+      "skip_validation": false,
+      "account_id": null
+    }
+  ]
+}
